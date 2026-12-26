@@ -83,14 +83,14 @@ enum QuestionsData {
             colorHex: "A855F7",
             colorDarkHex: "8B3FD9",
             questions: [
-                .ab(versions: ["5 Tips for Better Sleep", "I Slept Like a Navy SEAL for 30 Days — Here's What Happened"], winnerIndex: 1, marginText: "340%", explanation: "Transformation + specificity + time constraint > generic listicle."),
-                .ab(versions: ["The thing nobody tells you about renting in NYC", "NYC Apartment Hunting Tips"], winnerIndex: 0, marginText: "180%", explanation: "Curiosity gap + forbidden knowledge > descriptive title."),
-                .ab(versions: ["I Tested TikTok's Most Viral Recipe So You Don't Have To", "This Viral Recipe Is Actually Good"], winnerIndex: 0, marginText: "220%", explanation: "Sacrifice narrative > opinion statement."),
-                .ab(versions: ["Stop Wasting Money on These 'Healthy' Foods", "Healthy Foods That Aren't Actually Healthy"], winnerIndex: 0, marginText: "160%", explanation: "Command + loss aversion > restatement without stakes."),
-                .ab(versions: ["My Morning Routine", "I Woke Up at 4AM for 100 Days — It Nearly Broke Me"], winnerIndex: 1, marginText: "290%", explanation: "Extreme commitment + vulnerability > generic routine."),
-                .ab(versions: ["How to Start a Business With $0", "I Built a $50K Business Using Only Free Tools — Here's My Playbook"], winnerIndex: 1, marginText: "250%", explanation: "Specific proof + generosity > vague how-to."),
-                .ab(versions: ["Why You Should Journal", "I Journaled Every Day for a Year — My Therapist Noticed Something Weird"], winnerIndex: 1, marginText: "310%", explanation: "Time commitment + third-party validation + mystery > advice."),
-                .ab(versions: ["Unpopular Opinion: College Is Overrated", "I Dropped Out of Harvard and Make More Than My Professors"], winnerIndex: 1, marginText: "270%", explanation: "Personal proof + status flip > generic hot take."),
+                .ab(versions: ["5 Tips for Better Sleep", "I Slept Like a Navy SEAL for 30 Days — Here's What Happened"], winnerIndex: 1, explanation: "Transformation + specificity + time constraint > generic listicle."),
+                .ab(versions: ["The thing nobody tells you about renting in NYC", "NYC Apartment Hunting Tips"], winnerIndex: 0, explanation: "Curiosity gap + forbidden knowledge > descriptive title."),
+                .ab(versions: ["I Tested TikTok's Most Viral Recipe So You Don't Have To", "This Viral Recipe Is Actually Good"], winnerIndex: 0, explanation: "Sacrifice narrative > opinion statement."),
+                .ab(versions: ["Stop Wasting Money on These 'Healthy' Foods", "Healthy Foods That Aren't Actually Healthy"], winnerIndex: 0, explanation: "Command + loss aversion > restatement without stakes."),
+                .ab(versions: ["My Morning Routine", "I Woke Up at 4AM for 100 Days — It Nearly Broke Me"], winnerIndex: 1, explanation: "Extreme commitment + vulnerability > generic routine."),
+                .ab(versions: ["How to Start a Business With $0", "I Built a $50K Business Using Only Free Tools — Here's My Playbook"], winnerIndex: 1, explanation: "Specific proof + generosity > vague how-to."),
+                .ab(versions: ["Why You Should Journal", "I Journaled Every Day for a Year — My Therapist Noticed Something Weird"], winnerIndex: 1, explanation: "Time commitment + third-party validation + mystery > advice."),
+                .ab(versions: ["Unpopular Opinion: College Is Overrated", "I Dropped Out of Harvard and Make More Than My Professors"], winnerIndex: 1, explanation: "Personal proof + status flip > generic hot take."),
             ]
         ),
         Skill(

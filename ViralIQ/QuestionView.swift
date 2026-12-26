@@ -17,8 +17,8 @@ struct QuestionView: View {
             QSurgery(words: words, killIndex: killIndex, answered: answered, onAnswer: onAnswer)
         case .rank(let hooks, let correctOrder, _):
             QRank(hooks: hooks, correctOrder: correctOrder, answered: answered, onAnswer: onAnswer)
-        case .ab(let versions, let winnerIndex, let marginText, _):
-            QAB(versions: versions, winnerIndex: winnerIndex, marginText: marginText,
+        case .ab(let versions, let winnerIndex, _):
+            QAB(versions: versions, winnerIndex: winnerIndex,
                 answered: answered, onAnswer: onAnswer)
         case .roast(let content, let expertScore, let context, _):
             QRoast(content: content, expertScore: expertScore, context: context,
@@ -280,7 +280,6 @@ struct QRank: View {
 struct QAB: View {
     let versions: [String]
     let winnerIndex: Int
-    let marginText: String
     let answered: Bool
     let onAnswer: (Bool) -> Void
     @State private var picked: Int? = nil
@@ -291,7 +290,7 @@ struct QAB: View {
                 .font(.system(size: 10, weight: .heavy))
                 .kerning(1.2)
                 .foregroundStyle(VTheme.accent)
-            Text("Both look reasonable. Pick the one that wins.")
+            Text("Both look reasonable. Pick the stronger opening.")
                 .font(.system(size: 14, weight: .bold))
                 .foregroundStyle(VTheme.text)
             ForEach(Array(versions.enumerated()), id: \.offset) { i, v in
@@ -311,7 +310,7 @@ struct QAB: View {
                             .fixedSize(horizontal: false, vertical: true)
                             .multilineTextAlignment(.leading)
                         if answered && i == winnerIndex {
-                            Text("WINNER · +\(marginText)")
+                            Text("STRONGER OPENING")
                                 .font(.system(size: 10, weight: .heavy))
                                 .kerning(1.0)
                                 .foregroundStyle(VTheme.success)
@@ -410,7 +409,7 @@ struct QRoast: View {
             }
             if answered {
                 HStack {
-                    Text("EXPERT SCORE: \(expertScore)/10")
+                    Text("MARION'S SCORE: \(expertScore)/10")
                         .font(.system(size: 12, weight: .heavy))
                         .kerning(1.0)
                         .foregroundStyle(VTheme.text)

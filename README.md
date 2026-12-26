@@ -2,7 +2,7 @@
 
 > A deliberate-practice training app for the seven core hook-writing skills that decide whether someone scrolls past your content or stops. 7 skills × 7 distinct interaction types × 8 questions = 56 exercises that teach mechanism, not template recall.
 
-**Status:** iOS 17.0+ · SwiftUI · sim-validated · App Store submission in flight. Third of three persuasion-training games built this quarter (after Reality Distortion + MindCraft).
+**Status:** iOS 17.0+ · SwiftUI · sim-validated. Not on the App Store.
 
 <p align="center">
   <img src="fastlane/screenshots/en-US/1-home-fresh.png" width="22%" alt="Home — skill tree">
@@ -16,6 +16,8 @@
 ## What this is
 
 Most content-training apps tell you what worked. ViralIQ teaches you HOW to make it work — the underlying mechanisms behind why a hook stops the thumb. The skills compound. Spotting a weak word in someone else's script (Script Surgery) is the same mental move as catching it in your own (Fix It). Recognizing why a hook outperforms its variant (A/B Instinct) is the same mental move as building one from fragments (Hook Assembly).
+
+The answers and scores are my judgment, not test results. Nobody ran these hooks against each other. Some of the example hooks make claims about money, sleep and marriage to show how a hook is built, so use your own true ones.
 
 ## The seven interaction types
 
@@ -40,7 +42,7 @@ Identical heart/combo/XP/flame economy across the persuasion-training suite (R-D
 
 ## What it is not
 
-- No analytics, no advertising, no third-party SDKs — runs entirely on-device. See [privacy](https://moranetz.github.io/viraliq-docs/privacy.html).
+- No analytics, no advertising, no third-party SDKs — runs entirely on-device.
 - No account, no cloud sync, no in-app purchase
 - Not a content-marketing app, not a chatbot
 

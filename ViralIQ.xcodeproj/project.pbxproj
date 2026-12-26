@@ -17,15 +17,28 @@
 		8CE27B77AFF811404D002612 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D10BE8AA82CE034A3345B9 /* Theme.swift */; };
 		92F798C53F65CFB45F8409D3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 93EDEA064DCBE24E6540025E /* Assets.xcassets */; };
 		9714BC7ECB4098E79FEB14CE /* ViralIQApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98CCBEC494F45E786C038C80 /* ViralIQApp.swift */; };
+		F39589AA87B9829385C3D327 /* ScoringTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F89DF466FDDAD269F7A78C5 /* ScoringTests.swift */; };
 		F4C415EA8E057AA0B0775583 /* LessonScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E21B4B8E5F0615A7350F2913 /* LessonScreen.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		0A97223F48A170A46D25A33C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 79DF325B79E8CD5619FF7FC8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8F841C75D49C04368E3DE863;
+			remoteInfo = ViralIQ;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		21926E1D501EA3006C5A025B /* ViralIQTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ViralIQTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4E88C41E08365987D55BA446 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		63871FBA243EBA14FC8F90AF /* ProfileTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileTab.swift; sourceTree = "<group>"; };
 		656C206EECA3AD72A355356F /* LessonComplete.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonComplete.swift; sourceTree = "<group>"; };
 		72D10BE8AA82CE034A3345B9 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		75D9FAA92A830B39C703DC19 /* ReferenceTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReferenceTab.swift; sourceTree = "<group>"; };
+		7F89DF466FDDAD269F7A78C5 /* ScoringTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoringTests.swift; sourceTree = "<group>"; };
 		805D1912C6FD05EE3BCF1F2C /* HomeTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTab.swift; sourceTree = "<group>"; };
 		82A801857C62D217E7136B0A /* QuestionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionView.swift; sourceTree = "<group>"; };
 		90522AEA91F842BA49A489F7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -60,6 +73,7 @@
 			isa = PBXGroup;
 			children = (
 				B2A01C5A846DCA27871D33BE /* ViralIQ.app */,
+				21926E1D501EA3006C5A025B /* ViralIQTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -68,13 +82,40 @@
 			isa = PBXGroup;
 			children = (
 				28B25F9907F1B53000C26BE0 /* ViralIQ */,
+				FDDEEC57FBCD0EE63DE6BBD3 /* ViralIQTests */,
 				5A16D0A8B09320E5C5860BE6 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		FDDEEC57FBCD0EE63DE6BBD3 /* ViralIQTests */ = {
+			isa = PBXGroup;
+			children = (
+				7F89DF466FDDAD269F7A78C5 /* ScoringTests.swift */,
+			);
+			path = ViralIQTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		373EE61917694FD762CDFA5D /* ViralIQTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2F3BB25DC6ED7709146929D6 /* Build configuration list for PBXNativeTarget "ViralIQTests" */;
+			buildPhases = (
+				BDEE725DC09C9E5FDB7D35F3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5AD7BECD11330DF29F9262CE /* PBXTargetDependency */,
+			);
+			name = ViralIQTests;
+			packageProductDependencies = (
+			);
+			productName = ViralIQTests;
+			productReference = 21926E1D501EA3006C5A025B /* ViralIQTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		8F841C75D49C04368E3DE863 /* ViralIQ */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1731AD84E39B979D86A7A5F0 /* Build configuration list for PBXNativeTarget "ViralIQ" */;
@@ -102,6 +143,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					373EE61917694FD762CDFA5D = {
+						DevelopmentTeam = Q242KWQD56;
+						ProvisioningStyle = Automatic;
+					};
 					8F841C75D49C04368E3DE863 = {
 						DevelopmentTeam = Q242KWQD56;
 						ProvisioningStyle = Automatic;
@@ -123,6 +168,7 @@
 			projectRoot = "";
 			targets = (
 				8F841C75D49C04368E3DE863 /* ViralIQ */,
+				373EE61917694FD762CDFA5D /* ViralIQTests */,
 			);
 		};
 /* End PBXProject section */
@@ -139,6 +185,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		BDEE725DC09C9E5FDB7D35F3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F39589AA87B9829385C3D327 /* ScoringTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		D99F7B9BEF3F020B856CAAAA /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -157,6 +211,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5AD7BECD11330DF29F9262CE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8F841C75D49C04368E3DE863 /* ViralIQ */;
+			targetProxy = 0A97223F48A170A46D25A33C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		182B59101CBAFF8B8069AB14 /* Debug */ = {
@@ -245,6 +307,24 @@
 			};
 			name = Debug;
 		};
+		3FF9179F091581099F76A8CC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.melmarion.viraliq.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ViralIQ.app/ViralIQ";
+			};
+			name = Release;
+		};
 		43B3EBD0875228D0FE9A5A43 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -262,6 +342,24 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
+		};
+		458F39AE30974DE194F879B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.melmarion.viraliq.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ViralIQ.app/ViralIQ";
+			};
+			name = Debug;
 		};
 		FB7FC0E33CEC46FAA38DEC77 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -332,6 +430,15 @@
 			buildConfigurations = (
 				182B59101CBAFF8B8069AB14 /* Debug */,
 				43B3EBD0875228D0FE9A5A43 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2F3BB25DC6ED7709146929D6 /* Build configuration list for PBXNativeTarget "ViralIQTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				458F39AE30974DE194F879B4 /* Debug */,
+				3FF9179F091581099F76A8CC /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

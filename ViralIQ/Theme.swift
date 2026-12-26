@@ -18,8 +18,8 @@ enum VTheme {
     static let warning = Color(hex: "FFD600")
     static let warningDark = Color(hex: "CCB000")
     static let text = Color(hex: "EEEEF4")
-    static let textSec = Color(hex: "8888A8")
-    static let textMuted = Color(hex: "555570")
+    static let textSec = Color(hex: "CCCCD6")
+    static let textMuted = Color(hex: "B1B1C1")
 }
 
 struct VCard<Content: View>: View {
