@@ -89,7 +89,7 @@ struct VChipsLayout: Layout {
             if x + s.width > width && x > 0 {
                 y += mh + spacing; x = 0; mh = 0
             }
-            x += s.width + spacing; mh = max(mh, s.height); mw = max(mw, x)
+            x += s.width + spacing; mh = max(mh, s.height); mw = max(mw, x - spacing)
         }
         return CGSize(width: mw, height: y + mh)
     }
