@@ -1,9 +1,8 @@
 #!/bin/bash
-# Pre-flight checklist for Reality Distortion before TestFlight upload.
+# Pre-flight checklist for ViralIQ before TestFlight upload.
 # Run before every fastlane beta. Exits non-zero on any failure.
 #
-# Mirrors Marion's preflight_script_pattern memory: 15 gate checks covering
-# versions, Info.plist sanity, asset compilation, signing config, URLs.
+# Checks versions, Info.plist sanity, asset compilation, signing config, URLs.
 
 set -e
 cd "$(dirname "$0")/.."
