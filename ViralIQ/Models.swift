@@ -63,7 +63,6 @@ extension Color {
 final class GameState: ObservableObject {
     @Published var xp: Int = 0
     @Published var hearts: Int = 5
-    @Published var streak: Int = 1
     @Published var flames: Int = 30
     @Published var lessonsCompleted: Int = 0
     @Published var skills: [Skill] = []
@@ -72,7 +71,7 @@ final class GameState: ObservableObject {
 
     private struct SkillSnap: Codable { var status: String; var progress: Double }
     private struct Snapshot: Codable {
-        var xp: Int; var hearts: Int; var streak: Int; var flames: Int; var lessonsCompleted: Int
+        var xp: Int; var hearts: Int; var flames: Int; var lessonsCompleted: Int
         var skills: [Int: SkillSnap]
     }
 
@@ -90,7 +89,7 @@ final class GameState: ObservableObject {
     private func load() {
         guard let data = UserDefaults.standard.data(forKey: Self.saveKey),
               let snap = try? JSONDecoder().decode(Snapshot.self, from: data) else { return }
-        xp = snap.xp; hearts = snap.hearts; streak = snap.streak
+        xp = snap.xp; hearts = snap.hearts
         flames = snap.flames; lessonsCompleted = snap.lessonsCompleted
         for i in skills.indices {
             if let s = snap.skills[skills[i].id] {
@@ -103,7 +102,7 @@ final class GameState: ObservableObject {
     func save() {
         var skillSnaps: [Int: SkillSnap] = [:]
         for s in skills { skillSnaps[s.id] = SkillSnap(status: s.status.rawValue, progress: s.progress) }
-        let snap = Snapshot(xp: xp, hearts: hearts, streak: streak, flames: flames,
+        let snap = Snapshot(xp: xp, hearts: hearts, flames: flames,
                             lessonsCompleted: lessonsCompleted, skills: skillSnaps)
         if let data = try? JSONEncoder().encode(snap) {
             UserDefaults.standard.set(data, forKey: Self.saveKey)
@@ -116,13 +115,12 @@ final class GameState: ObservableObject {
     static func roundTripSelfTest() -> String {
         UserDefaults.standard.removeObject(forKey: Self.saveKey)
         let a = GameState()
-        a.xp = 99; a.streak = 7; a.flames = 12; a.lessonsCompleted = 3
+        a.xp = 99; a.flames = 12; a.lessonsCompleted = 3
         if !a.skills.isEmpty { a.skills[0].status = .done; a.skills[0].progress = 1.0 }
         a.save()
         let b = GameState()
         var f: [String] = []
         if b.xp != 99 { f.append("xp") }
-        if b.streak != 7 { f.append("streak") }
         if b.flames != 12 { f.append("flames") }
         if b.lessonsCompleted != 3 { f.append("lessons") }
         if b.skills.first?.status != .done { f.append("skillStatus") }

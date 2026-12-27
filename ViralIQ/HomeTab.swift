@@ -7,7 +7,7 @@ struct HomeTab: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 14) {
-                StreakBanner()
+                SkillsBanner()
                 ProgressCard()
                 SkillTreeView { skill in
                     if skill.status != .locked { lessonSkillId = skill.id }
@@ -36,25 +36,27 @@ struct HomeTab: View {
 
 private struct LessonId: Identifiable { let id: Int }
 
-struct StreakBanner: View {
+struct SkillsBanner: View {
     @EnvironmentObject var game: GameState
     var body: some View {
-        HStack(spacing: 14) {
-            Image(systemName: "flame.fill")
-                .font(.system(size: 42, weight: .heavy))
+        HStack(spacing: 10) {
+            Image(systemName: "checkmark.seal.fill")
+                .font(.system(size: 34, weight: .heavy))
                 .foregroundStyle(.white)
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(game.streak)")
+                Text("\(game.mastered) of \(game.skills.count)")
+                    .lineLimit(1).fixedSize()
                     .font(.system(size: 30, weight: .heavy))
                     .foregroundStyle(.white)
-                Text("day streak!")
+                Text("skills finished")
+                    .lineLimit(1).fixedSize()
                     .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(.white.opacity(0.85))
             }
             Spacer()
             HStack(spacing: 3) {
-                ForEach(0..<7, id: \.self) { i in
-                    let done = i < (game.streak % 7 == 0 ? 7 : game.streak % 7)
+                ForEach(game.skills.indices, id: \.self) { i in
+                    let done = game.skills[i].status == .done
                     ZStack {
                         Circle().fill(done ? .white.opacity(0.9) : .white.opacity(0.2))
                         if done {
@@ -62,12 +64,12 @@ struct StreakBanner: View {
                                 .font(.system(size: 9, weight: .heavy))
                                 .foregroundStyle(VTheme.secondary)
                         } else {
-                            Text(["M","T","W","T","F","S","S"][i])
+                            Text("\(i + 1)")
                                 .font(.system(size: 9, weight: .heavy))
                                 .foregroundStyle(.white)
                         }
                     }
-                    .frame(width: 22, height: 22)
+                    .frame(width: 20, height: 20)
                 }
             }
         }
@@ -105,7 +107,7 @@ struct ProgressCard: View {
                 }
             }
             .frame(height: 10)
-            Text("\(game.mastered) of \(game.skills.count) skills mastered")
+            Text("Five lessons finish a skill")
                 .font(.system(size: 11, weight: .bold))
                 .foregroundStyle(VTheme.textSec)
                 .padding(.top, 6)

@@ -25,7 +25,7 @@ struct ProfileTab: View {
                 .padding(.top, 18)
 
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 14) {
-                    StatCard(icon: "flame.fill", color: VTheme.secondary, value: "\(game.streak)", label: "Day streak")
+                    StatCard(icon: "lock.open.fill", color: VTheme.secondary, value: "\(game.skills.filter { $0.status != .locked }.count) / \(game.skills.count)", label: "Unlocked")
                     StatCard(icon: "bolt.fill", color: VTheme.primary, value: "\(game.xp)", label: "Total XP")
                     StatCard(icon: "diamond.fill", color: VTheme.warning, value: "\(game.flames)", label: "Flames")
                     StatCard(icon: "crown.fill", color: VTheme.success, value: "\(game.mastered) / \(game.skills.count)", label: "Mastered")

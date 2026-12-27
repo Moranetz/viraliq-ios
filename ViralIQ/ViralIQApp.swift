@@ -24,7 +24,6 @@ struct ViralIQApp: App {
             }
             g.xp = 198
             g.lessonsCompleted = 5
-            g.streak = 3
             g.flames = 45
         }
         return g
@@ -83,7 +82,6 @@ struct TopBar: View {
                 .lineLimit(1)
                 .fixedSize()
             Spacer(minLength: 8)
-            VStatPill(icon: "flame.fill", value: "\(game.streak)", color: VTheme.secondary)
             VStatPill(icon: "bolt.fill", value: "\(game.xp)", color: VTheme.primary)
             VStatPill(icon: "heart.fill", value: "\(game.hearts)", color: VTheme.danger)
             VStatPill(icon: "diamond.fill", value: "\(game.flames)", color: VTheme.warning)
