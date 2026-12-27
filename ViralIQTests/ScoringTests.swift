@@ -28,6 +28,24 @@ final class ScoringTests: XCTestCase {
         XCTAssertEqual(g.flames, flames0 + 5)
     }
 
+    /// The longer headline used to win every A/B question, so you could score without reading.
+    func testLengthDoesNotGiveTheAnswerAway() {
+        var choices = 0, longestWins = 0
+        for q in QuestionsData.skills.flatMap(\.questions) {
+            let options: [String], right: Int
+            switch q {
+            case .ab(let versions, let winner, _): (options, right) = (versions, winner)
+            case .fix(_, _, let fixes, let correct, _): (options, right) = (fixes, correct)
+            case .rank(let hooks, let order, _): (options, right) = (hooks, order[0])
+            default: continue
+            }
+            choices += 1
+            if options[right].count == options.map(\.count).max() { longestWins += 1 }
+        }
+        XCTAssertEqual(choices, 24)
+        XCTAssertLessThanOrEqual(longestWins, 12)
+    }
+
     /// The hook-building puzzles used to end without saying why, or what the right order was.
     func testEveryQuestionExplainsItself() {
         let all = QuestionsData.skills.flatMap(\.questions)
