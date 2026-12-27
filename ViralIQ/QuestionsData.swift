@@ -1,4 +1,4 @@
-// Auto-generated from viral/viraliq_v3.jsx QQ + skill metadata.
+// The 56 questions. Edit them here.
 import Foundation
 
 enum QuestionsData {
@@ -11,14 +11,14 @@ enum QuestionsData {
             colorHex: "FF2D87",
             colorDarkHex: "D41E6E",
             questions: [
-                .assemble(topic: "Money advice video", fragments: ["The thing", "nobody tells you", "about money", "is..."], correctOrder: [0, 1, 2, 3], explanation: ""),
-                .assemble(topic: "Skincare exposé", fragments: ["is secretly aging you", "Your skincare routine", "— and your dermatologist knows it"], correctOrder: [1, 0, 2], explanation: ""),
-                .assemble(topic: "Kitchen hack", fragments: ["my $200 blender", "This $3 gadget", "replaced"], correctOrder: [1, 2, 0], explanation: ""),
-                .assemble(topic: "Career change story", fragments: ["here's what actually happened", "I quit my 6-figure job", "and"], correctOrder: [1, 2, 0], explanation: ""),
-                .assemble(topic: "Fitness myth-busting", fragments: ["that actually builds muscle", "nobody talks about", "The workout"], correctOrder: [2, 1, 0], explanation: ""),
-                .assemble(topic: "Diet experiment", fragments: ["— my body changed", "I ate the same thing", "for 30 days"], correctOrder: [1, 2, 0], explanation: ""),
-                .assemble(topic: "Paradox hook", fragments: ["(and got richer)", "I stopped", "saving money"], correctOrder: [1, 2, 0], explanation: ""),
-                .assemble(topic: "Dating advice", fragments: ["is actually a green flag", "The dating red flag", "that"], correctOrder: [1, 2, 0], explanation: ""),
+                .assemble(topic: "Money advice video", fragments: ["The thing", "nobody tells you", "about money", "is..."], correctOrder: [0, 1, 2, 3], explanation: "It promises something and stops before saying it. You have to keep watching to find out what the thing is."),
+                .assemble(topic: "Skincare exposé", fragments: ["is secretly aging you", "Your skincare routine", "— and your dermatologist knows it"], correctOrder: [1, 0, 2], explanation: "It starts with something you do every day, then says it is hurting you. Bringing in your dermatologist makes it sound like a secret. Only use it if it is true."),
+                .assemble(topic: "Kitchen hack", fragments: ["my $200 blender", "This $3 gadget", "replaced"], correctOrder: [1, 2, 0], explanation: "The cheap thing comes first and the expensive one last, so the gap in price is what you remember."),
+                .assemble(topic: "Career change story", fragments: ["here's what actually happened", "I quit my 6-figure job", "and"], correctOrder: [1, 2, 0], explanation: "The risk comes first. By the time you reach the last piece, you want to know how it went."),
+                .assemble(topic: "Fitness myth-busting", fragments: ["that actually builds muscle", "nobody talks about", "The workout"], correctOrder: [2, 1, 0], explanation: "It starts vague and ends on the payoff. Put the payoff first and there is nothing left to wait for."),
+                .assemble(topic: "Diet experiment", fragments: ["— my body changed", "I ate the same thing", "for 30 days"], correctOrder: [1, 2, 0], explanation: "What was done, for how long, then a result with the details left out. The missing detail is the reason to watch."),
+                .assemble(topic: "Paradox hook", fragments: ["(and got richer)", "I stopped", "saving money"], correctOrder: [1, 2, 0], explanation: "Stopping saving should make you poorer. The last piece says it did not, and that needs explaining."),
+                .assemble(topic: "Dating advice", fragments: ["is actually a green flag", "The dating red flag", "that"], correctOrder: [1, 2, 0], explanation: "It turns a warning sign into a good sign at the very end, so the start sounds familiar and the finish does not."),
             ]
         ),
         Skill(

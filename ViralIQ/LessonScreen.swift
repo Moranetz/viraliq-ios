@@ -97,6 +97,12 @@ struct LessonScreen: View {
                                     .foregroundStyle(wasCorrect ? VTheme.success : VTheme.danger)
                                 Spacer()
                             }
+                            if !wasCorrect, let line = questions[idx].orderLine {
+                                Text(line)
+                                    .font(.system(size: 13, weight: .bold))
+                                    .foregroundStyle(VTheme.text)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
                             if !questions[idx].explanation.isEmpty {
                                 Text(questions[idx].explanation)
                                     .font(.system(size: 13))

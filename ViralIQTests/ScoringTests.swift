@@ -27,4 +27,22 @@ final class ScoringTests: XCTestCase {
         XCTAssertEqual(g.hearts, 5)
         XCTAssertEqual(g.flames, flames0 + 5)
     }
+
+    /// The hook-building puzzles used to end without saying why, or what the right order was.
+    func testEveryQuestionExplainsItself() {
+        let all = QuestionsData.skills.flatMap(\.questions)
+        XCTAssertEqual(all.count, 56)
+        for q in all {
+            XCTAssertFalse(q.explanation.isEmpty, "\(q)")
+            switch q {
+            case .assemble(_, let fragments, let order, _):
+                XCTAssertEqual(order.sorted(), Array(fragments.indices))
+                XCTAssertNotNil(q.orderLine)
+            case .rank(let hooks, let order, _):
+                XCTAssertEqual(order.sorted(), Array(hooks.indices))
+                XCTAssertNotNil(q.orderLine)
+            default: XCTAssertNil(q.orderLine)
+            }
+        }
+    }
 }

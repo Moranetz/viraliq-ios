@@ -28,6 +28,18 @@ enum Question: Identifiable, Hashable {
             return e
         }
     }
+
+    /// The right order, written out for someone who got it wrong.
+    var orderLine: String? {
+        switch self {
+        case .assemble(_, let fragments, let order, _):
+            return "The order I'd use: " + order.map { fragments[$0] }.joined(separator: " ")
+        case .rank(let hooks, let order, _):
+            return "My order:\n" + order.enumerated().map { "\($0.offset + 1). \(hooks[$0.element])" }.joined(separator: "\n")
+        default:
+            return nil
+        }
+    }
 }
 
 struct Skill: Identifiable, Hashable {

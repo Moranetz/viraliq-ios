@@ -39,6 +39,14 @@ struct QAssemble: View {
     let answered: Bool
     let onAnswer: (Bool) -> Void
     @State private var placed: [Int] = []
+    /// One puzzle was written already in order, so the pieces are shown in a new order each time.
+    @State private var tray: [Int]
+
+    init(topic: String, fragments: [String], correctOrder: [Int], answered: Bool, onAnswer: @escaping (Bool) -> Void) {
+        self.topic = topic; self.fragments = fragments; self.correctOrder = correctOrder
+        self.answered = answered; self.onAnswer = onAnswer
+        _tray = State(initialValue: Array(fragments.indices).shuffled())
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -71,10 +79,10 @@ struct QAssemble: View {
                 .kerning(1.2)
                 .foregroundStyle(VTheme.textMuted)
             VChipsLayout(spacing: 8) {
-                ForEach(Array(fragments.enumerated()), id: \.offset) { i, frag in
+                ForEach(tray, id: \.self) { i in
                     if !placed.contains(i) {
                         Button { placed.append(i) } label: {
-                            Text(frag)
+                            Text(fragments[i])
                                 .font(.system(size: 14, weight: .heavy))
                                 .foregroundStyle(VTheme.text)
                                 .padding(.horizontal, 12)
@@ -434,8 +442,16 @@ struct QFix: View {
     @State private var step: Step = .pickWeak
     @State private var tappedWeak: Int? = nil
     @State private var pickedFix: Int? = nil
+    /// The strongest replacement is usually written first, so they are shown in a new order each time.
+    @State private var order: [Int]
 
     enum Step { case pickWeak, pickFix }
+
+    init(phrases: [String], weakIndex: Int, fixOptions: [String], fixCorrectIndex: Int, answered: Bool, onAnswer: @escaping (Bool) -> Void) {
+        self.phrases = phrases; self.weakIndex = weakIndex; self.fixOptions = fixOptions
+        self.fixCorrectIndex = fixCorrectIndex; self.answered = answered; self.onAnswer = onAnswer
+        _order = State(initialValue: Array(fixOptions.indices).shuffled())
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -479,14 +495,14 @@ struct QFix: View {
                     .font(.system(size: 10, weight: .heavy))
                     .kerning(1.2)
                     .foregroundStyle(VTheme.textMuted)
-                ForEach(Array(fixOptions.enumerated()), id: \.offset) { i, opt in
+                ForEach(order, id: \.self) { i in
                     Button {
                         if !answered {
                             pickedFix = i
                             onAnswer(i == fixCorrectIndex)
                         }
                     } label: {
-                        Text(opt)
+                        Text(fixOptions[i])
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(VTheme.text)
                             .padding(12)
