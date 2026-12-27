@@ -195,6 +195,7 @@ struct QSurgery: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(answered)
+                    .accessibilityValue(!answered ? "" : i == killIndex ? "The one to cut" : tapped == i ? "Your answer, not right" : "")
                 }
             }
             .padding(14)
@@ -278,6 +279,8 @@ struct QRank: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(answered)
+                .accessibilityLabel(h)
+                .accessibilityValue(ranks[i].map { "Number \($0)" } ?? "Not ranked")
             }
             Button("Check") {
                 let userOrder = (1...n).compactMap { rank in ranks.first(where: { $0.value == rank })?.key }
@@ -340,6 +343,7 @@ struct QAB: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(answered)
+                .accessibilityValue(answered && picked == i && i != winnerIndex ? "Your answer, not right" : "")
             }
         }
     }

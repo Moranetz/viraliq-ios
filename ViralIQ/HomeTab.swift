@@ -139,6 +139,14 @@ struct SkillNode: View {
     let action: () -> Void
     @State private var pulse: Bool = false
 
+    private var spokenName: String {
+        switch skill.status {
+        case .locked: return "\(skill.name), locked"
+        case .done: return "\(skill.name), finished"
+        case .current: return "\(skill.name), \(skill.descLine), \(Int((skill.progress * 5).rounded())) of 5 lessons"
+        }
+    }
+
     var body: some View {
         Button {
             if skill.status != .locked {
@@ -197,8 +205,9 @@ struct SkillNode: View {
             .opacity(skill.status == .locked ? 0.35 : 1.0)
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(spokenName)
         .allowsHitTesting(skill.status != .locked)
-        .accessibilityHint(skill.status == .locked ? "Locked. Finish the skill before it first." : "")
+        .accessibilityHint(skill.status == .locked ? "Finish the skill before it first." : "")
         .onAppear {
             if skill.status == .current {
                 withAnimation(.easeInOut(duration: 1.2).repeatForever(autoreverses: true)) {
