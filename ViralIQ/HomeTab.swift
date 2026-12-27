@@ -197,6 +197,8 @@ struct SkillNode: View {
             .opacity(skill.status == .locked ? 0.35 : 1.0)
         }
         .buttonStyle(.plain)
+        .allowsHitTesting(skill.status != .locked)
+        .accessibilityHint(skill.status == .locked ? "Locked. Finish the skill before it first." : "")
         .onAppear {
             if skill.status == .current {
                 withAnimation(.easeInOut(duration: 1.2).repeatForever(autoreverses: true)) {

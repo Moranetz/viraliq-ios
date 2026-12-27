@@ -38,6 +38,7 @@ struct VCard<Content: View>: View {
 }
 
 struct VPrimaryButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
     var fill: Color = VTheme.primary
     var shadow: Color = VTheme.primaryDark
     func makeBody(configuration: Configuration) -> some View {
@@ -51,6 +52,7 @@ struct VPrimaryButtonStyle: ButtonStyle {
             .offset(y: configuration.isPressed ? 4 : 0)
             .padding(.bottom, configuration.isPressed ? 1 : 5)
             .background(RoundedRectangle(cornerRadius: 14).fill(shadow).offset(y: 5))
+            .opacity(isEnabled ? 1 : 0.4)
             .animation(.easeOut(duration: 0.08), value: configuration.isPressed)
     }
 }

@@ -58,16 +58,22 @@ struct QAssemble: View {
                 .font(.system(size: 16, weight: .heavy))
                 .foregroundStyle(VTheme.text)
             VChipsLayout(spacing: 8) {
-                ForEach(Array(placed.enumerated()), id: \.offset) { _, fragIdx in
-                    Text(fragments[fragIdx])
-                        .font(.system(size: 14, weight: .heavy))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .background(RoundedRectangle(cornerRadius: 10).fill(VTheme.secondary))
+                ForEach(placed, id: \.self) { fragIdx in
+                    // Tap a placed piece to put it back, so a slip doesn't cost a heart.
+                    Button { placed.removeAll { $0 == fragIdx } } label: {
+                        Text(fragments[fragIdx])
+                            .font(.system(size: 14, weight: .heavy))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            .background(RoundedRectangle(cornerRadius: 10).fill(VTheme.secondary))
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(answered)
+                    .accessibilityHint("Takes this piece back out")
                 }
             }
-            .frame(minHeight: 60)
+            .frame(maxWidth: .infinity, minHeight: 60, alignment: .topLeading)
             .padding(12)
             .background(
                 RoundedRectangle(cornerRadius: 14)
