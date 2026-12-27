@@ -1,6 +1,12 @@
 # ViralIQ
 
-An iPhone game for practising the first line of a post. There are seven skills and 56 questions, eight per skill.
+The words that keep a claim honest are often the first ones cut to make it travel.
+
+One round of this iPhone game shows you an opening line and asks you to tap the word that weakens it. The answers include "probably", "might", "sort of", "basically" and "I think". Take them out and the line hits harder. It also claims more than the writer knew.
+
+ViralIQ is for people who write posts and videos and want faster judgment about first lines. You put hooks in order, choose between two versions, or decide in two seconds whether one would spread. There are 56 questions across seven skills.
+
+The game rewards some lines nobody should believe. "Your doctor won't tell you this about water" counts as a winner, and "I analyzed 500 viral TikToks" gets 9 out of 10, though nobody analyzed anything. They're there to show how a hook is built. The scores are my own judgment, so what you're really training is agreement with me.
 
 <p align="center">
   <img src="fastlane/screenshots/en-US/1-home-fresh.png" width="22%" alt="The home screen with the list of skills">
@@ -9,7 +15,7 @@ An iPhone game for practising the first line of a post. There are seven skills a
   <img src="fastlane/screenshots/en-US/6-profile.png" width="22%" alt="The profile screen with your totals">
 </p>
 
-The answers and scores are my judgment. Nobody ran these hooks against each other. Some of the examples make claims about money, sleep and marriage to show how a hook is built, so use your own true ones.
+Nobody ran these hooks against each other. Some of the examples make claims about money, sleep and marriage to show how a hook is built, so use your own true ones.
 
 | Skill | What you do |
 |---|---|
