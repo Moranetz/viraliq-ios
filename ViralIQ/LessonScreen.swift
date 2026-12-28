@@ -131,7 +131,7 @@ struct LessonScreen: View {
             // "Hearts refill on the next lesson" promise on the out-of-hearts
             // screen. Without this, dying leaves game.hearts at 0 and the next
             // lesson starts dead-on-arrival (instant death on the first miss).
-            if game.hearts <= 0 { game.hearts = 5 }
+            game.hearts = 5
             hearts = game.hearts
         }
     }
