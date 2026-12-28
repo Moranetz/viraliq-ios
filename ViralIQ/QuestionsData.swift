@@ -24,7 +24,7 @@ enum QuestionsData {
         Skill(
             id: 2,
             name: "Swipe Instinct",
-            descLine: "2-second gut decisions",
+            descLine: "Stop or scroll past?",
             sfSymbol: "eye.fill",
             colorHex: "00D4FF",
             colorDarkHex: "00A8CC",
@@ -47,12 +47,12 @@ enum QuestionsData {
             colorHex: "FF3355",
             colorDarkHex: "CC2244",
             questions: [
-                .surgery(words: ["The", "thing", "nobody", "tells", "you", "about", "money", "is", "actually", "really", "quite", "interesting"], killIndex: 10, explanation: "'Quite' is a hedge that deflates energy. Viral content COMMITS."),
-                .surgery(words: ["I", "wanted", "to", "share", "why", "hustle", "culture", "is", "dead"], killIndex: 1, explanation: "'Wanted to share' is permission-seeking preamble. Just SAY it."),
-                .surgery(words: ["This", "$5", "hack", "literally", "changed", "how", "I", "basically", "clean"], killIndex: 7, explanation: "'Basically' screams uncertainty. Cut filler. Be direct."),
-                .surgery(words: ["Nobody", "is", "talking", "about", "this", "and", "I", "think", "it", "matters"], killIndex: 7, explanation: "'I think' hedges the claim. 'This changes everything' > 'I think it matters'."),
+                .surgery(words: ["The", "thing", "nobody", "tells", "you", "about", "money", "is", "quite", "interesting"], killIndex: 8, explanation: "'Quite' is a hedge that deflates energy. Viral content COMMITS."),
+                .surgery(words: ["I", "wanted to share", "why", "hustle", "culture", "is", "dead"], killIndex: 1, explanation: "'Wanted to share' is permission-seeking preamble. Just SAY it."),
+                .surgery(words: ["This", "$5", "hack", "changed", "how", "I", "basically", "clean"], killIndex: 6, explanation: "'Basically' screams uncertainty. Cut filler. Be direct."),
+                .surgery(words: ["Nobody", "is", "talking", "about", "this", "and", "I think", "it", "matters"], killIndex: 6, explanation: "'I think' hedges the claim. 'This changes everything' > 'I think it matters'."),
                 .surgery(words: ["Stop", "buying", "protein", "powder", "—", "here's", "what", "you", "should", "probably", "do"], killIndex: 9, explanation: "'Probably' kills authority. Viewers want certainty, not maybe."),
-                .surgery(words: ["Unpopular", "opinion:", "everyone", "should", "sort", "of", "learn", "to", "cook"], killIndex: 4, explanation: "'Sort of' neuters the hot take. Full conviction or don't bother."),
+                .surgery(words: ["Unpopular", "opinion:", "everyone", "should", "sort of", "learn", "to", "cook"], killIndex: 4, explanation: "'Sort of' neuters the hot take. Full conviction or don't bother."),
                 .surgery(words: ["I", "discovered", "something", "insane", "—", "you", "guys", "might", "want", "this"], killIndex: 7, explanation: "'Might' undercuts the hook. 'You NEED this' > 'you might want this'."),
                 .surgery(words: ["This", "one", "mistake", "is", "honestly", "ruining", "your", "sleep", "every", "night"], killIndex: 4, explanation: "'Honestly' is filler. Don't announce realness — just BE real."),
             ]

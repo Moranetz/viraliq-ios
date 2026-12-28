@@ -2,7 +2,7 @@ ViralIQ is practice for the first line of a post, the one that decides whether a
 
 There are seven skills with eight questions each:
 • Hook Assembly: put fragments in order
-• Swipe Instinct: decide in two seconds whether a hook would spread
+• Swipe Instinct: decide whether a hook would spread
 • Script Surgery: tap the word that weakens the line
 • Rank & Stack: order four hooks from best to worst
 • A/B Instinct: pick the stronger of two versions

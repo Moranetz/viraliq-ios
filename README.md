@@ -4,7 +4,7 @@ The words that keep a claim honest are often the first ones cut to make it trave
 
 One round of this iPhone game shows you an opening line and asks you to tap the word that weakens it. The answers include "probably", "might", "sort of", "basically" and "I think". Take them out and the line hits harder. It also claims more than the writer knew.
 
-ViralIQ is for people who write posts and videos and want faster judgment about first lines. You put hooks in order, choose between two versions, or decide in two seconds whether one would spread. There are 56 questions across seven skills.
+ViralIQ is for people who write posts and videos and want faster judgment about first lines. You put hooks in order, choose between two versions, or decide whether one would spread. There are 56 questions across seven skills.
 
 The game rewards some lines nobody should believe. "Your doctor won't tell you this about water" counts as a winner, and "I analyzed 500 viral TikToks" gets 9 out of 10, though nobody analyzed anything. They're there to show how a hook is built. The scores are my own judgment, so what you're really training is agreement with me.
 
@@ -20,7 +20,7 @@ Nobody ran these hooks against each other. Some of the examples make claims abou
 | Skill | What you do |
 |---|---|
 | Hook Assembly | Put fragments in order |
-| Swipe Instinct | Decide in two seconds whether a hook would spread |
+| Swipe Instinct | Decide whether a hook would spread |
 | Script Surgery | Tap the word that weakens the line |
 | Rank & Stack | Order four hooks from best to worst |
 | A/B Instinct | Pick the stronger of two versions |
