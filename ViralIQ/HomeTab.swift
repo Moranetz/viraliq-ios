@@ -92,7 +92,7 @@ struct ProgressCard: View {
                     .font(.system(size: 14, weight: .heavy))
                     .foregroundStyle(VTheme.text)
                 Spacer()
-                Text("\(game.lessonsCompleted) lessons")
+                Text("\(game.lessonsCompleted) lesson\(game.lessonsCompleted == 1 ? "" : "s")")
                     .font(.system(size: 12, weight: .bold))
                     .foregroundStyle(VTheme.primary)
             }
