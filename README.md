@@ -1,5 +1,7 @@
 # ViralIQ
 
+<img src="docs/doctors-hate-it.jpg" width="440" alt="An orange pill bottle. The label says DOCTORS HATE IT, and underneath, in brackets, it's water.">
+
 One round of this iPhone game shows you an opening line and asks you to tap the word that weakens it. The answers include "probably", "might", "sort of", "basically" and "I think". Take them out and the line hits harder. It also claims more than the writer knew.
 
 ViralIQ is for people who write posts and videos and want faster judgment about first lines. You put hooks in order, choose between two versions, or decide whether one would spread. There are 56 questions across seven skills.
