@@ -14,6 +14,8 @@ struct ViralIQApp: App {
 
     @StateObject private var game: GameState = {
         let g = GameState()
+        #if DEBUG
+        // Launch settings for taking screenshots
         let args = ProcessInfo.processInfo.arguments
         if args.contains("-completedSome") {
             if g.skills.count >= 2 {
@@ -26,6 +28,7 @@ struct ViralIQApp: App {
             g.lessonsCompleted = 5
             g.flames = 45
         }
+        #endif
         return g
     }()
 
@@ -33,62 +36,39 @@ struct ViralIQApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(game)
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(.light)
         }
     }
 }
 
 struct RootView: View {
-    @EnvironmentObject var game: GameState
     @State private var tab: AppTab = {
+        #if DEBUG
         let args = ProcessInfo.processInfo.arguments
         if args.contains("-tabReference") { return .reference }
         if args.contains("-tabProfile") { return .profile }
+        #endif
         return .home
     }()
 
     enum AppTab: Hashable { case home, reference, profile }
 
     var body: some View {
-        ZStack {
-            VTheme.bg.ignoresSafeArea()
-            VStack(spacing: 0) {
-                TopBar()
-                TabView(selection: $tab) {
-                    HomeTab()
-                        .tag(AppTab.home)
-                        .tabItem { Label("Learn", systemImage: "graduationcap.fill") }
-                    ReferenceTab()
-                        .tag(AppTab.reference)
-                        .tabItem { Label("Reference", systemImage: "book.closed.fill") }
-                    ProfileTab()
-                        .tag(AppTab.profile)
-                        .tabItem { Label("Profile", systemImage: "person.crop.circle.fill") }
-                }
-                .tint(VTheme.primary)
+        TabView(selection: $tab) {
+            Group {
+                HomeTab()
+                    .tag(AppTab.home)
+                    .tabItem { Label("Lessons", systemImage: "pills.fill") }
+                ReferenceTab()
+                    .tag(AppTab.reference)
+                    .tabItem { Label("Answers", systemImage: "text.book.closed.fill") }
+                ProfileTab()
+                    .tag(AppTab.profile)
+                    .tabItem { Label("Score", systemImage: "star.fill") }
             }
+            .toolbarBackground(VTheme.label, for: .tabBar)
+            .toolbarBackground(.visible, for: .tabBar)
         }
-    }
-}
-
-struct TopBar: View {
-    @EnvironmentObject var game: GameState
-    var body: some View {
-        HStack(spacing: 6) {
-            Text("VIRALIQ")
-                .font(.system(size: 15, weight: .heavy))
-                .kerning(1.6)
-                .foregroundStyle(VTheme.text)
-                .lineLimit(1)
-                .fixedSize()
-            Spacer(minLength: 8)
-            VStatPill(icon: "bolt.fill", value: "\(game.xp)", color: VTheme.primary)
-            VStatPill(icon: "heart.fill", value: "\(game.hearts)", color: VTheme.danger)
-            VStatPill(icon: "diamond.fill", value: "\(game.flames)", color: VTheme.warning)
-        }
-        .padding(.horizontal, 12)
-        .padding(.top, 8)
-        .padding(.bottom, 10)
-        .background(VTheme.bg)
+        .tint(VTheme.field)
     }
 }

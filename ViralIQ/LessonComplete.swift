@@ -1,66 +1,53 @@
 import SwiftUI
 
-struct LessonComplete: View {
-    let skillId: Int
+/// The label shouts. The small print tells you how it went.
+struct LessonEnd: View {
+    let ending: LessonScreen.Ending
     let correct: Int
     let total: Int
     let maxCombo: Int
-    let onClose: () -> Void
+    /// The skill this lesson unlocked, if it did.
+    let opened: String?
+    let next: String
+    let onAgain: () -> Void
 
-    var earnedXP: Int { GameState.earnedXP(correctCount: correct, total: total, maxCombo: maxCombo) }
-    var isPerfect: Bool { correct == total }
-
-    var body: some View {
-        VStack(spacing: 20) {
-            Spacer()
-            Image(systemName: isPerfect ? "crown.fill" : "checkmark.seal.fill")
-                .font(.system(size: 72, weight: .heavy))
-                .foregroundStyle(isPerfect ? VTheme.primary : VTheme.success)
-                .shadow(color: (isPerfect ? VTheme.primary : VTheme.success).opacity(0.5), radius: 18)
-            Text(isPerfect ? "Perfect" : "Lesson Complete")
-                .font(.system(size: 28, weight: .heavy))
-                .kerning(2.0)
-                .foregroundStyle(VTheme.text)
-            VStack(spacing: 10) {
-                LessonStatRow(label: "Correct", value: "\(correct) / \(total)", color: VTheme.success)
-                LessonStatRow(label: "Max combo", value: "\(maxCombo)×", color: VTheme.primary)
-                LessonStatRow(label: "Earned XP", value: "+\(earnedXP)", color: VTheme.accent)
-                if isPerfect {
-                    LessonStatRow(label: "Perfect bonus", value: "+5 flames", color: VTheme.warning)
-                }
-            }
-            .padding(.horizontal, 24)
-            Spacer()
-            Button("Continue") { onClose() }
-                .buttonStyle(VPrimaryButtonStyle(fill: VTheme.success, shadow: VTheme.successDark))
-                .padding(.horizontal, 24)
-                .padding(.bottom, 32)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(VTheme.bg)
+    private var loud: String {
+        if ending == .outOfHearts { return "Nobody saw it coming" }
+        if correct == total { return "Flawless" }
+        return correct >= 6 ? "Experts are stunned" : "It changed my life"
     }
-}
 
-struct LessonStatRow: View {
-    let label: String
-    let value: String
-    let color: Color
+    private var small: String {
+        if ending == .outOfHearts { return "you ran out of hearts" }
+        return "\(correct) of \(total) right"
+    }
+
     var body: some View {
-        HStack {
-            Text(label)
-                .font(.system(size: 14, weight: .bold))
-                .foregroundStyle(VTheme.textSec)
-            Spacer()
-            Text(value)
-                .font(.system(size: 16, weight: .heavy))
-                .foregroundStyle(color)
+        ScrollView {
+            VStack(spacing: 20) {
+                Bottle(capHeight: 58) {
+                    LoudLabel(loud: loud, small: small, size: 40).padding(.vertical, 34)
+                }
+                .padding(.horizontal, 24)
+                .accessibilityElement(children: .combine)
+                VStack(spacing: 4) {
+                    if ending == .finished {
+                        let xp = GameState.earnedXP(correctCount: correct, total: total, maxCombo: maxCombo)
+                        Text(correct == total ? "\(xp) XP and 5 flames" : "\(xp) XP").font(.title3.weight(.bold))
+                        if maxCombo >= 2 { Text("Longest run: \(maxCombo)") }
+                    } else {
+                        Text("They're full again for the next try.").font(.title3.weight(.semibold))
+                    }
+                    if let opened { Label("\(opened) is open now", systemImage: "lock.open.fill").font(.headline).padding(.top, 8) }
+                }
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
+                Button(ending == .outOfHearts ? "Try again" : opened != nil ? "Start \(next)" : "Take another", action: onAgain)
+                    .buttonStyle(PillButtonStyle())
+            }
+            .padding(16)
+            .frame(maxWidth: 560)
+            .frame(maxWidth: .infinity)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 10)
-        .background(
-            RoundedRectangle(cornerRadius: 10)
-                .fill(VTheme.bgCard)
-                .overlay(RoundedRectangle(cornerRadius: 10).stroke(VTheme.border, lineWidth: 1))
-        )
     }
 }

@@ -28,6 +28,25 @@ final class ScoringTests: XCTestCase {
         XCTAssertEqual(g.flames, flames0 + 5)
     }
 
+    func testFifthLessonFinishesTheSkillAndOpensTheNext() {
+        let g = GameState()
+        for i in g.skills.indices { g.skills[i].progress = 0; g.skills[i].status = i == 0 ? .current : .locked }
+        for n in 1...5 {
+            XCTAssertEqual(g.skills[1].status, .locked, "before lesson \(n)")
+            g.completeLesson(skillId: g.skills[0].id, earnedXP: 0, wasPerfect: false)
+            XCTAssertEqual(g.skills[0].lessonsDone, n)
+        }
+        XCTAssertEqual(g.skills[0].status, .done)
+        XCTAssertEqual(g.currentSkill?.id, g.skills[1].id)
+    }
+
+    func testLaterLessonsKeepTheSameEightQuestions() {
+        var skill = QuestionsData.skills[0]
+        XCTAssertEqual(skill.questionsForNextLesson(), skill.questions, "the first lesson keeps the written order")
+        skill.progress = 0.2
+        for _ in 0..<20 { XCTAssertEqual(Set(skill.questionsForNextLesson()), Set(skill.questions)) }
+    }
+
     /// The longer headline used to win every A/B question, so you could score without reading.
     func testLengthDoesNotGiveTheAnswerAway() {
         var choices = 0, longestWins = 0

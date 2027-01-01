@@ -29,6 +29,32 @@ enum Question: Identifiable, Hashable {
         }
     }
 
+    /// What the question was about, for the Answers tab.
+    var title: String {
+        switch self {
+        case .assemble(let topic, _, _, _): return topic
+        case .swipe(let hook, _, _): return hook
+        case .surgery(let words, _, _): return words.joined(separator: " ")
+        case .rank: return "Strongest first"
+        case .ab: return "The stronger of two"
+        case .roast(let content, _, _, _): return content
+        case .fix(let phrases, _, _, _, _): return phrases.joined(separator: " ")
+        }
+    }
+
+    var rightAnswer: String {
+        switch self {
+        case .assemble(_, let fragments, let order, _): return order.map { fragments[$0] }.joined(separator: " ")
+        case .swipe(_, let stops, _): return stops ? "Stop" : "Scroll past"
+        case .surgery(let words, let kill, _): return "Cut \u{201C}\(words[kill])\u{201D}"
+        case .rank(let hooks, let order, _): return order.enumerated().map { "\($0.offset + 1). \(hooks[$0.element])" }.joined(separator: "\n")
+        case .ab(let versions, let winner, _): return versions[winner]
+        case .roast(_, let score, _, _): return "My score: \(score) out of 10"
+        case .fix(let phrases, let weak, let fixes, let best, _):
+            return phrases.enumerated().map { $0.offset == weak ? fixes[best] : $0.element }.joined(separator: " ")
+        }
+    }
+
     /// The right order, written out for someone who got it wrong.
     var orderLine: String? {
         switch self {
@@ -54,6 +80,11 @@ struct Skill: Identifiable, Hashable {
     let questions: [Question]
     var status: Status = .locked
     var progress: Double = 0
+
+    var lessonsDone: Int { Int((progress * 5).rounded()) }
+
+    /// The first lesson runs in the written order. After that the same eight come back mixed.
+    func questionsForNextLesson() -> [Question] { lessonsDone == 0 ? questions : questions.shuffled() }
 
     var color: Color { Color(hex: colorHex) }
     var colorDark: Color { Color(hex: colorDarkHex) }
@@ -141,6 +172,8 @@ final class GameState: ObservableObject {
         return f.isEmpty ? "PASS" : "FAIL: \(f.joined(separator: ","))"
     }
     #endif
+
+    var currentSkill: Skill? { skills.first { $0.status == .current } ?? skills.last }
 
     var mastered: Int { skills.filter { $0.status == .done }.count }
 

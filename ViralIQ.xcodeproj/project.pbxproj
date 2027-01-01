@@ -9,14 +9,15 @@
 /* Begin PBXBuildFile section */
 		09A8AEFA2EBF6A906756404F /* ProfileTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63871FBA243EBA14FC8F90AF /* ProfileTab.swift */; };
 		2A6767553774A846F7816DCF /* HomeTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 805D1912C6FD05EE3BCF1F2C /* HomeTab.swift */; };
+		3C7B73E1B4B09EDA0AE41D02 /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 649A9E2724119CA2CC3445ED /* FlowLayout.swift */; };
 		4624B40FB726DFFB1C66BF7A /* QuestionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82A801857C62D217E7136B0A /* QuestionView.swift */; };
 		50E8C44571008684916036C7 /* QuestionsData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7309FD649F4C420F556ABE7 /* QuestionsData.swift */; };
+		5791D3E1B75D6CD10F18ED02 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D523B473899462987478E26D /* PrivacyInfo.xcprivacy */; };
 		5DB05C45962DEC770A82E1D5 /* ReferenceTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75D9FAA92A830B39C703DC19 /* ReferenceTab.swift */; };
 		7601C4AE25EBA744F25B5DF4 /* LessonComplete.swift in Sources */ = {isa = PBXBuildFile; fileRef = 656C206EECA3AD72A355356F /* LessonComplete.swift */; };
 		8A91093ADC3588F168AACB21 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E88C41E08365987D55BA446 /* Models.swift */; };
 		8CE27B77AFF811404D002612 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D10BE8AA82CE034A3345B9 /* Theme.swift */; };
 		92F798C53F65CFB45F8409D3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 93EDEA064DCBE24E6540025E /* Assets.xcassets */; };
-		A1B2C3D4E5F60718293A4B5C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5D /* PrivacyInfo.xcprivacy */; };
 		9714BC7ECB4098E79FEB14CE /* ViralIQApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98CCBEC494F45E786C038C80 /* ViralIQApp.swift */; };
 		F39589AA87B9829385C3D327 /* ScoringTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F89DF466FDDAD269F7A78C5 /* ScoringTests.swift */; };
 		F4C415EA8E057AA0B0775583 /* LessonScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E21B4B8E5F0615A7350F2913 /* LessonScreen.swift */; };
@@ -36,6 +37,7 @@
 		21926E1D501EA3006C5A025B /* ViralIQTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ViralIQTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4E88C41E08365987D55BA446 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		63871FBA243EBA14FC8F90AF /* ProfileTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileTab.swift; sourceTree = "<group>"; };
+		649A9E2724119CA2CC3445ED /* FlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLayout.swift; sourceTree = "<group>"; };
 		656C206EECA3AD72A355356F /* LessonComplete.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonComplete.swift; sourceTree = "<group>"; };
 		72D10BE8AA82CE034A3345B9 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		75D9FAA92A830B39C703DC19 /* ReferenceTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReferenceTab.swift; sourceTree = "<group>"; };
@@ -44,9 +46,9 @@
 		82A801857C62D217E7136B0A /* QuestionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionView.swift; sourceTree = "<group>"; };
 		90522AEA91F842BA49A489F7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		93EDEA064DCBE24E6540025E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A1B2C3D4E5F60718293A4B5D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		98CCBEC494F45E786C038C80 /* ViralIQApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViralIQApp.swift; sourceTree = "<group>"; };
 		B2A01C5A846DCA27871D33BE /* ViralIQ.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ViralIQ.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D523B473899462987478E26D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		E21B4B8E5F0615A7350F2913 /* LessonScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonScreen.swift; sourceTree = "<group>"; };
 		F7309FD649F4C420F556ABE7 /* QuestionsData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionsData.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -56,12 +58,13 @@
 			isa = PBXGroup;
 			children = (
 				93EDEA064DCBE24E6540025E /* Assets.xcassets */,
-				A1B2C3D4E5F60718293A4B5D /* PrivacyInfo.xcprivacy */,
+				649A9E2724119CA2CC3445ED /* FlowLayout.swift */,
 				805D1912C6FD05EE3BCF1F2C /* HomeTab.swift */,
 				90522AEA91F842BA49A489F7 /* Info.plist */,
 				656C206EECA3AD72A355356F /* LessonComplete.swift */,
 				E21B4B8E5F0615A7350F2913 /* LessonScreen.swift */,
 				4E88C41E08365987D55BA446 /* Models.swift */,
+				D523B473899462987478E26D /* PrivacyInfo.xcprivacy */,
 				63871FBA243EBA14FC8F90AF /* ProfileTab.swift */,
 				F7309FD649F4C420F556ABE7 /* QuestionsData.swift */,
 				82A801857C62D217E7136B0A /* QuestionView.swift */,
@@ -182,7 +185,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				92F798C53F65CFB45F8409D3 /* Assets.xcassets in Resources */,
-				A1B2C3D4E5F60718293A4B5C /* PrivacyInfo.xcprivacy in Resources */,
+				5791D3E1B75D6CD10F18ED02 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -201,6 +204,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3C7B73E1B4B09EDA0AE41D02 /* FlowLayout.swift in Sources */,
 				2A6767553774A846F7816DCF /* HomeTab.swift in Sources */,
 				7601C4AE25EBA744F25B5DF4 /* LessonComplete.swift in Sources */,
 				F4C415EA8E057AA0B0775583 /* LessonScreen.swift in Sources */,
